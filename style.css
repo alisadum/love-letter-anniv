@@ -724,3 +724,41 @@ body.terbuka .titik { opacity: 0; }
 .track { touch-action: pan-y; }
 button, [data-lanjut] { touch-action: manipulation; }
 .slide-2 { overflow: hidden; }
+/* Paksa semua slide tetap siap di GPU HP biar nggak blank pas digeser */
+.track {
+  display: flex;
+  width: 100%;
+  transition: transform .42s cubic-bezier(.22, .61, .36, 1);
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.slide {
+  box-sizing: border-box;
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 100%;
+  overflow: hidden;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* Matikan blur berat khusus layar sentuh HP (sering bikin blank lalu pop-in) */
+@media (hover: none) and (pointer: coarse) {
+  .slide-2 .judul-pill,
+  .slide-2 .kartu-lagu,
+  .slide-2 .bubble-luv,
+  .lanjut {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* Cegah scroll-behavior: smooth di html bikin lag pas pindah slide */
+html, body {
+  scroll-behavior: auto;
+  overflow-x: hidden;
+}
