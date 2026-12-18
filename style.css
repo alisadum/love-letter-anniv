@@ -111,17 +111,6 @@ body.terbuka .titik { opacity: 0; }
   scroll-snap-align: start;
 }
 
-.frame {
-  position: relative;
-  z-index: 2;
-  flex: 1;
-  width: min(100%, var(--lebar-isi));
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  padding: calc(env(safe-area-inset-top, 0px) + 10svh) 28px calc(env(safe-area-inset-bottom, 0px) + 7.5svh);
-}
-
 /* Panah chevron halus di bawah tombol Continue (Slide 1–3) */
 .slide:not(.slide-4) .frame::after {
   content: "";

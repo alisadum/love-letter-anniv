@@ -39,15 +39,6 @@ function ke(i) {
   });
 }
 
-// Tombol Continue langsung gulir halus ke slide berikutnya
-document.querySelectorAll('[data-lanjut]').forEach(b => {
-  const slideAsal = slides.indexOf(b.closest('.slide'));
-  b.addEventListener('click', () => {
-    if (terkunci) return;
-    ke(slideAsal + 1);
-  });
-});
-
 // Slide 1 langsung aktif sejak awal
 if (slides[0]) slides[0].classList.add('tampil');
 perbaruiTitik(0);
