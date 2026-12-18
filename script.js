@@ -1,134 +1,115 @@
 /* =========================================================
-   LOVE LETTER — script.js
-   Struktur: Navigasi → Slide 1 → Slide 2 → Slide 3 → Slide 4
+   LOVE LETTER — script.js (versi gulir vertikal)
+   Struktur: Navigasi → Slide 2 (Lagu) → Slide 4 (Amplop)
    ========================================================= */
 
 const $ = id => document.getElementById(id);
 
 
 /* =========================================================
-   NAVIGASI (dipakai semua slide)
-   - tombol Continue, swipe/drag, dan panah keyboard
-   - slide selalu masuk dari kanan
+   NAVIGASI (gulir vertikal — mulus & anti-skip di HP)
+   - tombol Continue, scroll manual, dan panah keyboard
+   - memicu animasi .tampil tiap slide saat masuk layar
    ========================================================= */
-const track    = $('track');
-const slides   = [...track.querySelectorAll('.slide')];
-const titik    = [...document.querySelectorAll('.titik span')];
-const terakhir = slides.length - 1;
+const track        = $('track');
+const slides       = [...track.querySelectorAll('.slide')];
+const titik        = [...document.querySelectorAll('.titik span')];
+const terakhir     = slides.length - 1;
+const kurangiGerak = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let index = 0;
-let terkunci = false;   // true saat amplop sedang dibuka (swipe dimatikan)
+let terkunci = false;          // true saat amplop sedang dibuka
+let manualScrollSampai = 0;    // cegah titik kedip saat scroll halus dari tombol
 
-function pasang(dx = 0, animasi = true) {
-  track.style.transition = animasi ? '' : 'none';
-  track.style.transform = `translate3d(${-index * innerWidth + dx}px, 0, 0)`;
+function perbaruiTitik(i) {
+  titik.forEach((t, n) => t.classList.toggle('aktif', n === i));
 }
 
 function ke(i) {
-  index = Math.max(0, Math.min(terakhir, i));
-  pasang();
-  slides.forEach((s, n) => { s.inert = n !== index; });   // slide yang tak terlihat tidak bisa difokus
-  titik.forEach((t, n) => t.classList.toggle('aktif', n === index));
+  const tujuan = Math.max(0, Math.min(terakhir, i));
+  index = tujuan;
+  manualScrollSampai = Date.now() + 750;
+  perbaruiTitik(index);
+  slides[index].classList.add('tampil');
+
+  const top = Math.max(0, Math.round(slides[index].getBoundingClientRect().top + window.scrollY));
+  window.scrollTo({
+    top,
+    behavior: kurangiGerak ? 'auto' : 'smooth'
+  });
 }
 
-// Pakai slideAsal supaya klik dobel / telat di HP nggak pernah loncat 2 slide
+// Tombol Continue langsung gulir halus ke slide berikutnya
 document.querySelectorAll('[data-lanjut]').forEach(b => {
   const slideAsal = slides.indexOf(b.closest('.slide'));
   b.addEventListener('click', () => {
-    if (terkunci || slideAsal !== index) return;
+    if (terkunci) return;
     ke(slideAsal + 1);
   });
 });
 
-// --- swipe / drag ---
-let mulaiX = 0, mulaiY = 0, dx = 0;
-let arah = null;        // 'x' = geser slide, 'y' = gerakan vertikal (diabaikan)
-let menggeser = false, habisGeser = false, idPointer = null;
-let waktuGeserSelesai = 0;
+// Slide 1 langsung aktif sejak awal
+if (slides[0]) slides[0].classList.add('tampil');
+perbaruiTitik(0);
 
-track.addEventListener('pointerdown', e => {
-  if (terkunci || e.isPrimary === false) return;
-  // Jangan anggap sentuhan di tombol, link, input, atau area bar lagu sebagai swipe
-  if (e.target.closest('button, a, input, .progres, [data-lanjut]')) return;
-  if (e.pointerType === 'mouse' && e.button !== 0) return;
-  mulaiX = e.clientX;
-  mulaiY = e.clientY;
-  dx = 0;
-  arah = null;
-  menggeser = true;
-  habisGeser = false;
-  idPointer = e.pointerId;
-});
+// Deteksi slide yang sedang terlihat + nyalakan animasi .tampil
+let antriScroll = false;
+function cekPosisiSlide() {
+  if (antriScroll || terkunci) return;
+  antriScroll = true;
 
-window.addEventListener('pointermove', e => {
-  if (!menggeser || e.pointerId !== idPointer) return;
-  dx = e.clientX - mulaiX;
-  const dy = e.clientY - mulaiY;
+  requestAnimationFrame(() => {
+    const tinggi = window.innerHeight;
+    const tengah = tinggi * 0.45;
+    let aktif = index;
 
-  // Kunci arah geser supaya sentuhan miring/vertikal di HP nggak ikut mindahin slide
-  if (!arah) {
-    if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-    if (Math.abs(dy) > Math.abs(dx)) {
-      menggeser = false;
-      idPointer = null;
-      return;
+    slides.forEach((s, n) => {
+      const r = s.getBoundingClientRect();
+      if (r.top < tinggi * 0.85 && r.bottom > 0) {
+        s.classList.add('tampil');
+      }
+      if (r.top <= tengah && r.bottom >= tengah) {
+        aktif = n;
+      }
+    });
+
+    if (Date.now() > manualScrollSampai && aktif !== index) {
+      index = aktif;
+      perbaruiTitik(index);
     }
-    arah = 'x';
-  }
 
-  habisGeser = true;
-  const diTepi = (index === 0 && dx > 0) || (index === terakhir && dx < 0);
-  pasang(diTepi ? dx * 0.25 : dx, false);                   // ada "tahanan" di ujung
-});
-
-function selesaiGeser(e) {
-  if (!menggeser || e.pointerId !== idPointer) return;
-  const geserAkhir = dx;
-  menggeser = false;
-  idPointer = null;
-  arah = null;
-  dx = 0;
-
-  // Kalau sentuhan dibatalkan sistem HP, balik ke slide sekarang (jangan loncat)
-  if (e.type === 'pointercancel') {
-    ke(index);
-    return;
-  }
-
-  const batas = Math.min(90, innerWidth * 0.18);
-  if (habisGeser) waktuGeserSelesai = Date.now();
-
-  if (geserAkhir < -batas) ke(index + 1);
-  else if (geserAkhir > batas) ke(index - 1);
-  else ke(index);
-
-  setTimeout(() => { habisGeser = false; }, 350);
+    antriScroll = false;
+  });
 }
-window.addEventListener('pointerup', selesaiGeser);
-window.addEventListener('pointercancel', selesaiGeser);
 
-// Geseran jangan dihitung sebagai klik (diperpanjang ke 350ms khusus browser HP)
-track.addEventListener('click', e => {
-  if (habisGeser || Date.now() - waktuGeserSelesai < 350) {
-    e.stopPropagation();
-    e.preventDefault();
-  }
-}, true);
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('tampil');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  slides.forEach(s => io.observe(s));
+}
 
+window.addEventListener('scroll', cekPosisiSlide, { passive: true });
+window.addEventListener('resize', cekPosisiSlide);
+setTimeout(cekPosisiSlide, 150);
+
+// Panah keyboard tetap jalan di laptop
 window.addEventListener('keydown', e => {
   if (terkunci || e.target.closest('input[type="range"]')) return;
-  if (e.key === 'ArrowRight') ke(index + 1);
-  if (e.key === 'ArrowLeft')  ke(index - 1);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    ke(index + 1);
+  }
+  if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+    e.preventDefault();
+    ke(index - 1);
+  }
 });
-
-window.addEventListener('resize', () => pasang(0, false));
-ke(0);
-
-
-/* =========================================================
-   Slide 1 — Pembuka
-   (tidak ada logika khusus; hanya tombol Continue di atas)
-   ========================================================= */
 
 
 /* =========================================================
@@ -215,14 +196,7 @@ tombolBisu.addEventListener('click', () => {
 
 
 /* =========================================================
-   Slide 3 — Sebelum amplop
-   (statis; motif bulat-bulat murni CSS)
-   ========================================================= */
-
-
-/* =========================================================
    Slide 4 — Amplop
-   Urutan & timing animasi sama persis dengan kode referensi
    ========================================================= */
 const amplop   = $('amplop');
 const wadah    = $('hujan-love');
@@ -264,7 +238,7 @@ function semburanLove() {
   const awalX = kotak.left + kotak.width / 2;
   const awalY = kotak.top;
   const lebar = innerWidth, tinggi = innerHeight;
-  const jarak = Math.max(55, Math.min(lebar, tinggi) / 9); // makin kecil = makin rapat
+  const jarak = Math.max(55, Math.min(lebar, tinggi) / 9);
 
   // titik tujuan disusun kotak-kotak supaya seluruh layar tertutup
   const titikTujuan = [];
@@ -273,7 +247,6 @@ function semburanLove() {
       titikTujuan.push([x + acak(-20, 20), y + acak(-20, 20)]);
     }
   }
-  // yang dekat amplop muncul duluan, jadi terlihat mekar ke luar
   const jauh = ([x, y]) => Math.hypot(x - awalX, y - awalY);
   titikTujuan.sort((a, b) => jauh(a) - jauh(b));
 
@@ -307,8 +280,9 @@ function semburanLove() {
 
 amplop.addEventListener('click', () => {
   if (amplop.classList.contains('buka')) return;
-  terkunci = true;                              // matikan swipe selama amplop terbuka
-  document.body.classList.add('terbuka');       // sembunyikan titik penanda
+  terkunci = true;
+  document.documentElement.classList.add('terbuka');
+  document.body.classList.add('terbuka');       // kunci scroll belakang & sembunyikan titik
   amplop.classList.add('buka');                 // 1. amplop goyang
   loveKeluar();                                 //    love keluar dari amplop
   petunjuk.style.visibility = 'hidden';

@@ -1,9 +1,9 @@
 /* =========================================================
-   LOVE LETTER — style.css
-   Struktur: Dasar → Slide 1 → Slide 2 → Slide 3 → Slide 4 → Pesan
+   LOVE LETTER — style.css (versi gulir vertikal)
+   Struktur: Dasar → Slide 1 → Slide 2 → Slide 3 → Slide 4
    ========================================================= */
 
-/* ---------- Palet & Setelan (ubah di sini, semua slide ikut) ---------- */
+/* ---------- Palet & Setelan ---------- */
 :root {
   --marun:         #380202;               /* warna dasar */
   --marun-dalam:   #240101;               /* bayangan / sudut gelap */
@@ -18,11 +18,11 @@
   --garis:         rgba(244, 230, 216, .22);
   --garis-tegas:   rgba(244, 230, 216, .42);
   --bulat:         rgba(244, 230, 216, .13);   /* bulat slide 3 */
-  --bulat-halus:   rgba(244, 230, 216, .09);   /* bulat slide 4 & pesan */
+  --bulat-halus:   rgba(244, 230, 216, .09);   /* bulat slide 4 */
 
   /* Penyesuaian auto-crop untuk img/cover.png tanpa perlu edit gambar */
   --cover-zoom:    2.25;   /* perbesar jika pinggiran putih masih kelihatan */
-  --cover-geser-y: 15%;    /* naikkan angka jika gambar mau diturunkan, kecilkan jika mau dinaikkan */
+  --cover-geser-y: 15%;    /* naikkan angka jika gambar mau diturunkan */
 
   --serif: "Fraunces", Georgia, "Times New Roman", serif;
   --sans:  "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -30,16 +30,28 @@
   --lebar-isi: 460px;   /* lebar konten di laptop, supaya tetap proporsional */
 }
 
-/* ---------- Dasar ---------- */
-* { box-sizing: border-box; margin: 0; padding: 0; }
+/* ---------- Dasar (fix: pakai * bukan -) ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-html, body { height: 100%; }
+html {
+  height: auto;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-snap-type: y proximity;
+  background: var(--marun);
+}
 
 body {
   min-height: 100vh;
-  min-height: 100dvh;
-  overflow: hidden;
-  overscroll-behavior: none;
+  min-height: 100svh;
+  overflow-x: hidden;
+  overflow-y: visible;
+  overscroll-behavior-y: none;
   background: var(--marun);
   color: var(--krem);
   font-family: var(--sans);
@@ -47,7 +59,13 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-button { font: inherit; color: inherit; }
+/* Kunci scroll halaman belakang saat surat (.surat) sudah terbuka */
+html.terbuka,
+body.terbuka {
+  overflow: hidden !important;
+}
+
+button { font: inherit; color: inherit; touch-action: manipulation; }
 :focus-visible { outline: 2px dashed var(--krem); outline-offset: 6px; }
 
 /* Penanda posisi slide */
@@ -59,46 +77,64 @@ button { font: inherit; color: inherit; }
   z-index: 20;
   display: flex;
   gap: 7px;
+  pointer-events: none;
   transition: opacity .6s;
 }
 .titik span {
-  width: 5px; height: 5px;
+  width: 5px;
+  height: 5px;
   border-radius: 99px;
   background: var(--garis-tegas);
-  transition: width .5s, background .5s;
+  transition: width .45s cubic-bezier(.22, 1, .36, 1), background .45s;
 }
 .titik span.aktif { width: 18px; background: var(--krem); }
 body.terbuka .titik { opacity: 0; }
 
-/* Jalur geser horizontal (digerakkan script.js) */
+/* Jalur gulir vertikal */
 .track {
+  position: relative;
   display: flex;
+  flex-direction: column;
   width: 100%;
-  height: 100vh;
-  height: 100dvh;
+  height: auto;
   touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
-  transition: transform .85s cubic-bezier(.65, 0, .2, 1);
-  will-change: transform;
 }
 
 .slide {
   position: relative;
-  flex: 0 0 100%;
-  height: 100%;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
   overflow: hidden;
+  scroll-snap-align: start;
 }
 
 .frame {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  flex: 1;
   width: min(100%, var(--lebar-isi));
-  height: 100%;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  padding: calc(env(safe-area-inset-top, 0px) + 11dvh) 28px calc(env(safe-area-inset-bottom, 0px) + 6dvh);
+  padding: calc(env(safe-area-inset-top, 0px) + 10svh) 28px calc(env(safe-area-inset-bottom, 0px) + 7.5svh);
+}
+
+/* Panah chevron halus di bawah tombol Continue (Slide 1–3) */
+.slide:not(.slide-4) .frame::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 2.4svh);
+  width: 9px;
+  height: 9px;
+  border-right: 1.5px solid rgba(244, 230, 216, .42);
+  border-bottom: 1.5px solid rgba(244, 230, 216, .42);
+  transform: translateX(-50%) rotate(45deg);
+  pointer-events: none;
+  animation: isyarat-gulir 2s ease-in-out infinite;
 }
 
 .tengah {
@@ -130,7 +166,7 @@ body.terbuka .titik { opacity: 0; }
   padding: 13px 34px;
   border: 1px solid var(--garis-tegas);
   border-radius: 99px;
-  background: transparent;
+  background: rgba(56, 2, 2, .35);
   color: var(--krem);
   font-weight: 500;
   font-size: .95rem;
@@ -144,7 +180,7 @@ body.terbuka .titik { opacity: 0; }
 }
 
 /* Motif (lapisan latar dekoratif) */
-.motif { position: absolute; inset: 0; pointer-events: none; }
+.motif { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 
 
 /* =========================================================
@@ -152,7 +188,7 @@ body.terbuka .titik { opacity: 0; }
    ========================================================= */
 .slide-1 {
   background:
-    radial-gradient(ellipse 90% 60% at 50% 42%, rgba(92, 16, 16, .58), transparent 70%),
+    radial-gradient(ellipse 90% 60% at 50% 44%, rgba(92, 16, 16, .62), transparent 72%),
     var(--marun);
 }
 .slide-1 .judul {
@@ -168,11 +204,11 @@ body.terbuka .titik { opacity: 0; }
    ========================================================= */
 .slide-2 {
   background:
-    radial-gradient(ellipse 82% 48% at 50% 48%, rgba(108, 20, 22, .52), transparent 72%),
+    radial-gradient(ellipse 84% 50% at 50% 48%, rgba(108, 20, 22, .54), transparent 72%),
     var(--marun);
 }
 .slide-2 .frame {
-  padding-top: calc(env(safe-area-inset-top, 0px) + 7.5dvh);
+  padding-top: calc(env(safe-area-inset-top, 0px) + 7.5svh);
   padding-inline: 18px;
 }
 
@@ -180,9 +216,13 @@ body.terbuka .titik { opacity: 0; }
 .header-lagu {
   display: flex;
   justify-content: center;
-  margin-top: 24px;
+  margin-top: 26px;
   margin-bottom: 12px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .7s ease, transform .8s cubic-bezier(.22, 1, .36, 1);
 }
+.slide-2.tampil .header-lagu { opacity: 1; transform: none; }
 
 .judul-pill {
   position: relative;
@@ -254,20 +294,26 @@ body.terbuka .titik { opacity: 0; }
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  margin-bottom: 30px;
+  margin-bottom: 46px;
 }
 
-/* Piringan hitam murni CSS: tajam, bulat sempurna, tanpa bergantung file PNG */
+/* Piringan hitam murni CSS — meluncur halus keluar saat slide tampil */
 .piringan {
   position: absolute;
   left: 0;
   top: 50%;
-  transform: translateY(-50%);
   width: 66%;
   aspect-ratio: 1;
   z-index: 1;
   pointer-events: none;
   filter: drop-shadow(0 18px 32px rgba(0, 0, 0, .58));
+  opacity: 0;
+  transform: translate(18%, -50%) scale(.92);
+  transition: opacity .8s ease .18s, transform 1s cubic-bezier(.22, 1, .36, 1) .18s;
+}
+.slide-2.tampil .piringan {
+  opacity: 1;
+  transform: translate(0, -50%) scale(1);
 }
 
 .piringan-disc {
@@ -331,7 +377,11 @@ body.terbuka .titik { opacity: 0; }
   box-shadow:
     0 22px 46px rgba(0, 0, 0, .46),
     0 0 0 1px rgba(255, 255, 255, .65) inset;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .75s ease .08s, transform .85s cubic-bezier(.22, 1, .36, 1) .08s;
 }
+.slide-2.tampil .kartu-lagu { opacity: 1; transform: none; }
 
 /* Wadah cover dengan auto-crop CSS */
 .cover-wrap {
@@ -369,7 +419,7 @@ body.terbuka .titik { opacity: 0; }
   letter-spacing: .02em;
 }
 
-/* Bar progres — min-width: 0 mencegah angka durasi kepotong */
+/* Bar progres */
 .progres {
   width: 100%;
   display: flex;
@@ -520,9 +570,33 @@ body.terbuka .titik { opacity: 0; }
    ========================================================= */
 .slide-3 {
   background:
-    radial-gradient(circle at 12% 18%, rgba(110, 22, 24, .55) 0, transparent 34%),
-    radial-gradient(circle at 90% 84%, rgba(110, 22, 24, .5) 0, transparent 38%),
+    radial-gradient(circle at 12% 24%, rgba(110, 22, 24, .52) 0, transparent 36%),
+    radial-gradient(circle at 90% 78%, rgba(110, 22, 24, .48) 0, transparent 40%),
     var(--marun);
+}
+
+/* Feather marun atas & bawah biar transisi gulir tanpa garis batas */
+.slide-3::before,
+.slide-3::after,
+.slide-4::before,
+.slide-4::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 16vh;
+  z-index: 1;
+  pointer-events: none;
+}
+.slide-3::before,
+.slide-4::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--marun), transparent);
+}
+.slide-3::after,
+.slide-4::after {
+  bottom: 0;
+  background: linear-gradient(to top, var(--marun), transparent);
 }
 
 .motif-bulat {
@@ -532,11 +606,17 @@ body.terbuka .titik { opacity: 0; }
     radial-gradient(circle at center, var(--bulat) 0 4px, transparent 4.6px);
   background-size: var(--d) var(--d);
   background-position: 0 0, calc(var(--d) / 2) calc(var(--d) / 2);
-  /* tengah dibiarkan lega untuk teks, bulat makin jelas ke pinggir */
   -webkit-mask-image: radial-gradient(ellipse 72% 52% at 50% 48%, transparent 0%, rgba(0, 0, 0, .28) 55%, #000 100%);
           mask-image: radial-gradient(ellipse 72% 52% at 50% 48%, transparent 0%, rgba(0, 0, 0, .28) 55%, #000 100%);
   animation: hanyut 60s linear infinite;
 }
+
+.slide-3 .tengah {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .85s ease, transform .95s cubic-bezier(.22, 1, .36, 1);
+}
+.slide-3.tampil .tengah { opacity: 1; transform: none; }
 
 .judul-sedang { font-size: clamp(2.1rem, 8.6vw, 3.2rem); }
 .kalimat {
@@ -554,7 +634,6 @@ body.terbuka .titik { opacity: 0; }
    ========================================================= */
 .slide-4 { background: var(--marun); }
 
-/* motif halus di belakang amplop: cahaya + riak tipis + bulat kecil di pinggir */
 .motif-amplop {
   background:
     radial-gradient(circle at 50% 46%, rgba(120, 22, 26, .6) 0, transparent 52%),
@@ -562,17 +641,24 @@ body.terbuka .titik { opacity: 0; }
 }
 .motif-amplop::before,
 .motif-amplop::after { content: ""; position: absolute; inset: 0; }
-.motif-amplop::before {                         /* riak cincin tipis */
+.motif-amplop::before {
   background: repeating-radial-gradient(circle at 50% 46%, transparent 0 54px, rgba(244, 230, 216, .06) 54px 55px);
   -webkit-mask-image: radial-gradient(circle at 50% 46%, #000 0, transparent 62%);
           mask-image: radial-gradient(circle at 50% 46%, #000 0, transparent 62%);
 }
-.motif-amplop::after {                          /* bulat kecil, hanya di tepi layar */
+.motif-amplop::after {
   background-image: radial-gradient(circle at center, var(--bulat-halus) 0 1.8px, transparent 2.4px);
   background-size: 26px 26px;
   -webkit-mask-image: radial-gradient(ellipse 60% 48% at 50% 46%, transparent 55%, #000 100%);
           mask-image: radial-gradient(ellipse 60% 48% at 50% 46%, transparent 55%, #000 100%);
 }
+
+.slide-4 .tengah {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .85s ease, transform .95s cubic-bezier(.22, 1, .36, 1);
+}
+.slide-4.tampil .tengah { opacity: 1; transform: none; }
 
 .amplop {
   --lebar: min(340px, 82vw);
@@ -589,7 +675,7 @@ body.terbuka .titik { opacity: 0; }
 
 .depan { display: block; width: 100%; position: relative; z-index: 2; }
 
-/* love kecil yang keluar dari dalam amplop (di belakang gambar amplop) */
+/* love kecil yang keluar dari dalam amplop */
 .isi { position: absolute; left: 50%; top: 48%; z-index: 1; }
 .isi img { position: absolute; left: 0; top: 0; width: 70px; opacity: 0; }
 
@@ -611,76 +697,6 @@ body.terbuka .titik { opacity: 0; }
 
 
 /* =========================================================
-   Pesan setelah love
-   ========================================================= */
-.pesan {
-  position: fixed;
-  inset: 0;
-  z-index: 25;
-  display: grid;
-  place-items: center;
-  padding: calc(env(safe-area-inset-top, 0px) + 24px) 28px calc(env(safe-area-inset-bottom, 0px) + 24px);
-  overflow-y: auto;
-  text-align: center;
-  background:
-    radial-gradient(circle at 50% 42%, rgba(120, 22, 26, .55) 0, transparent 60%),
-    var(--marun);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity .8s, visibility .8s;
-}
-.pesan::before {                                 /* bulat halus di latar pesan */
-  content: "";
-  position: fixed; inset: 0;
-  pointer-events: none;
-  background-image: radial-gradient(circle at center, var(--bulat-halus) 0 1.8px, transparent 2.4px);
-  background-size: 26px 26px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 48%, transparent 40%, #000 100%);
-          mask-image: radial-gradient(ellipse 70% 55% at 50% 48%, transparent 40%, #000 100%);
-}
-.pesan.tampil { opacity: 1; visibility: visible; }
-
-.pesan-isi {
-  position: relative;
-  width: min(100%, 420px);
-  display: grid;
-  gap: 18px;
-}
-.pesan h1 {
-  font-family: var(--serif);
-  font-size: clamp(2.2rem, 9vw, 3.4rem);
-  font-style: italic;
-  font-weight: 300;
-  line-height: 1.1;
-  letter-spacing: -.01em;
-  margin-bottom: 6px;
-}
-.pesan p {
-  font-family: var(--serif);
-  font-weight: 300;
-  font-size: clamp(.98rem, 4vw, 1.08rem);
-  line-height: 1.75;
-  color: var(--krem-redup);
-}
-.pesan button {
-  justify-self: center;
-  margin-top: 14px;
-  padding: 12px 30px;
-  border: 0;
-  border-radius: 99px;
-  background: var(--krem);
-  color: var(--marun);
-  font-weight: 500;
-  font-size: .95rem;
-  letter-spacing: .03em;
-  cursor: pointer;
-  transition: transform .2s, background .3s;
-}
-.pesan button:active { transform: scale(.97); }
-@media (hover: hover) { .pesan button:hover { background: #fff; } }
-
-
-/* =========================================================
    Animasi
    ========================================================= */
 @keyframes muncul-halus {
@@ -699,66 +715,35 @@ body.terbuka .titik { opacity: 0; }
   70%,100% { box-shadow: 0 0 0 11px rgba(56, 2, 2, 0); }
 }
 @keyframes loncat { 50% { transform: translateY(-3px); } }
+@keyframes isyarat-gulir {
+  0%, 100% { opacity: .35; transform: translate(-50%, 0) rotate(45deg); }
+  50%      { opacity: .85; transform: translate(-50%, 5px) rotate(45deg); }
+}
 @keyframes hanyut {
   to { background-position: var(--d) var(--d), calc(var(--d) * 1.5) calc(var(--d) * 1.5); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .slide-1 .judul, .bubble-luv, .amplop, .putar, .pengingat svg, .motif-bulat { animation: none; }
+  .slide-1 .judul, .bubble-luv, .amplop, .putar, .pengingat svg, .motif-bulat,
+  .slide:not(.slide-4) .frame::after { animation: none; }
   .piringan-disc { animation-duration: 20s; }
-  .track { transition-duration: .01ms; }
+  .slide-2 .header-lagu, .slide-2 .kartu-lagu, .slide-2 .piringan,
+  .slide-3 .tengah, .slide-4 .tengah {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .slide-2 .piringan { transform: translate(0, -50%); }
 }
 
 /* Layar pendek (HP kecil / laptop tinggi < 680px) */
 @media (max-height: 680px) {
-  .frame { padding-top: 7dvh; padding-bottom: 4dvh; }
-  .header-lagu { margin-top: 20px; margin-bottom: 8px; }
+  .frame { padding-top: 7svh; padding-bottom: 7svh; }
+  .header-lagu { margin-top: 22px; margin-bottom: 8px; }
   .judul-pill { padding: 10px 20px; }
-  .panggung-lagu { width: min(352px, 96%); margin-bottom: 24px; }
+  .panggung-lagu { width: min(352px, 96%); margin-bottom: 38px; }
   .kartu-lagu { padding: 10px 10px 12px; gap: 6px; }
   .nama-lagu { font-size: .84rem; }
   .pengingat { top: calc(100% + 22px); font-size: .82rem; }
   .petunjuk { margin-top: 32px; }
-}
-
-.track { touch-action: pan-y; }
-button, [data-lanjut] { touch-action: manipulation; }
-.slide-2 { overflow: hidden; }
-/* Paksa semua slide tetap siap di GPU HP biar nggak blank pas digeser */
-.track {
-  display: flex;
-  width: 100%;
-  transition: transform .42s cubic-bezier(.22, .61, .36, 1);
-  will-change: transform;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-}
-
-.slide {
-  box-sizing: border-box;
-  flex: 0 0 100%;
-  width: 100%;
-  min-width: 100%;
-  overflow: hidden;
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-}
-
-/* Matikan blur berat khusus layar sentuh HP (sering bikin blank lalu pop-in) */
-@media (hover: none) and (pointer: coarse) {
-  .slide-2 .judul-pill,
-  .slide-2 .kartu-lagu,
-  .slide-2 .bubble-luv,
-  .lanjut {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
-}
-
-/* Cegah scroll-behavior: smooth di html bikin lag pas pindah slide */
-html, body {
-  scroll-behavior: auto;
-  overflow-x: hidden;
 }
