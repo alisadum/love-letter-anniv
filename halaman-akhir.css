@@ -1,0 +1,202 @@
+/* =========================================================
+   Halaman Penutup — halaman-akhir.css
+   ========================================================= */
+.halaman-akhir {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100svh;
+  background: #380202;
+  padding: 12svh 0 calc(10svh + env(safe-area-inset-bottom, 0px));
+}
+
+.kanvas-akhir {
+  position: relative;
+  width: min(100%, 560px);
+  padding-inline: 14%;
+  container-type: inline-size;   /* cqw = % lebar kanvas */
+}
+
+/* ---------- Bubble chat murni CSS + ekor SVG ---------- */
+.chat-akhir {
+  margin-bottom: 3.4cqw;
+}
+
+.bubble-akhir {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  padding: 1.8cqw 3.8cqw;
+  background: #ece9ea;
+  color: #1b1b1b;
+  font: 500 3.4cqw/1.2 "Figtree", system-ui, sans-serif;
+  border-radius: 999px;
+  transform-origin: 0 100%;
+  opacity: 0;
+  transform: scale(.4);
+}
+
+.ketik,
+.isi-chat {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 1;
+}
+
+.ekor-akhir {
+  position: absolute;
+  left: -1.1cqw;
+  bottom: 0;
+  width: 3.2cqw;
+  height: 2.7cqw;
+  color: #ece9ea;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ketik {
+  display: inline-flex;
+  gap: 1cqw;
+  opacity: 0;
+}
+.ketik i {
+  width: 1.5cqw;
+  height: 1.5cqw;
+  border-radius: 50%;
+  background: #8a8486;
+}
+.isi-chat {
+  opacity: 0;
+  white-space: nowrap;
+}
+
+/* ---------- Foto sunset ---------- */
+.foto-akhir {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  border-radius: .8cqw;
+  overflow: hidden;
+  background: linear-gradient(#8fa0ad 0%, #e9a864 48%, #3a2a2e 52%, #1d1416 100%);
+  box-shadow: 0 2cqw 6cqw rgba(0, 0, 0, .45);
+  opacity: 0;
+}
+.foto-akhir img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Cahaya matahari berdenyut (pakai transform agar aman di WebView HP) */
+.sinar {
+  position: absolute;
+  left: 72%;
+  top: 44%;
+  width: 46%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 176, 90, .65), rgba(255, 140, 60, 0) 65%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Kalimat penutup ---------- */
+.kalimat-akhir {
+  margin: 6cqw 0 0;
+  text-align: center;
+  color: #f4e6d8;
+}
+.baris-1 {
+  display: block;
+  font: 500 3.5cqw/1.4 "Fraunces", serif;
+  opacity: 0;
+  transform: translateY(10px);
+}
+.baris-2 {
+  display: block;
+  margin-top: 1cqw;
+  font: 400 11.5cqw/1.1 "Pinyon Script", cursive;
+  clip-path: inset(-25% 100% -25% -10%);
+}
+
+/* ---------- Hati melayang (mulai dari tepi bawah foto) ---------- */
+.hati-akhir {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24cqw;
+  height: 40%;
+  z-index: 3;
+  pointer-events: none;
+  overflow: visible;
+}
+.hati-akhir span {
+  position: absolute;
+  bottom: 0;
+  color: #c2314a;
+  font-size: 4.5cqw;
+  opacity: 0;
+}
+.hati-akhir span:nth-child(1) { left: 38%; }
+.hati-akhir span:nth-child(2) { left: 46%; font-size: 3.2cqw; }
+.hati-akhir span:nth-child(3) { left: 54%; font-size: 5.5cqw; }
+.hati-akhir span:nth-child(4) { left: 62%; font-size: 3.6cqw; }
+.hati-akhir span:nth-child(5) { left: 50%; font-size: 4cqw; }
+
+/* ================= ANIMASI (jalan saat .tampil) ================= */
+.halaman-akhir.tampil .bubble-akhir { animation: akhir-pop .5s cubic-bezier(.2, 1.4, .4, 1) .2s forwards; }
+.halaman-akhir.tampil .ketik        { animation: akhir-ketik 1.4s ease .5s both; }
+.halaman-akhir.tampil .ketik i      { animation: akhir-titik .9s ease-in-out .5s 2; }
+.halaman-akhir.tampil .ketik i:nth-child(2) { animation-delay: .65s; }
+.halaman-akhir.tampil .ketik i:nth-child(3) { animation-delay: .8s; }
+.halaman-akhir.tampil .isi-chat     { animation: akhir-muncul .4s ease 1.95s forwards; }
+
+.halaman-akhir.tampil .foto-akhir   { animation: akhir-kembang 4.2s ease 1.2s forwards; }
+.halaman-akhir.tampil .sinar        { animation: akhir-sinar 4s ease-in-out 6s infinite; }
+
+.halaman-akhir.tampil .baris-1      { animation: akhir-naik .9s ease 5.2s forwards; }
+.halaman-akhir.tampil .baris-2      { animation: akhir-tulis 1.8s cubic-bezier(.5, 0, .2, 1) 6.2s forwards; }
+
+.halaman-akhir.tampil .hati-akhir span { animation: akhir-hati 5s ease-in 7.6s infinite; }
+.halaman-akhir.tampil .hati-akhir span:nth-child(2) { animation-delay: 8.6s; }
+.halaman-akhir.tampil .hati-akhir span:nth-child(3) { animation-delay: 9.4s; }
+.halaman-akhir.tampil .hati-akhir span:nth-child(4) { animation-delay: 10.3s; }
+.halaman-akhir.tampil .hati-akhir span:nth-child(5) { animation-delay: 11.1s; }
+
+@keyframes akhir-pop    { to { opacity: 1; transform: scale(1); } }
+@keyframes akhir-ketik  { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes akhir-titik  { 0%, 100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(-.8cqw); opacity: 1; } }
+@keyframes akhir-muncul { to { opacity: 1; } }
+
+@keyframes akhir-kembang {
+  0%   { opacity: 0; transform: translateY(14px) rotate(-1.2deg) scale(.97);
+         filter: grayscale(1) sepia(.5) brightness(.35) blur(10px); }
+  25%  { opacity: 1; }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+@keyframes akhir-sinar {
+  0%, 100% { opacity: .15; transform: translate(-50%, -50%) scale(.9); }
+  50%      { opacity: .75; transform: translate(-50%, -50%) scale(1.1); }
+}
+@keyframes akhir-naik   { to { opacity: 1; transform: none; } }
+@keyframes akhir-tulis  { to { clip-path: inset(-25% -10% -25% -10%); } }
+@keyframes akhir-hati {
+  0%   { opacity: 0; transform: translateY(0) scale(.6); }
+  15%  { opacity: .9; }
+  100% { opacity: 0; transform: translateY(-32cqw) translateX(3cqw) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .halaman-akhir .bubble-akhir,
+  .halaman-akhir .foto-akhir,
+  .halaman-akhir .baris-1 { opacity: 1; transform: none; animation: none !important; }
+  .halaman-akhir .isi-chat { opacity: 1; animation: none !important; }
+  .halaman-akhir .baris-2 { clip-path: none; animation: none !important; }
+  .halaman-akhir .ketik,
+  .halaman-akhir .sinar,
+  .halaman-akhir .hati-akhir { display: none; }
+}

@@ -1,0 +1,34 @@
+/* =========================================================
+   Slide 4 — Motif polkadot putih di belakang amplop
+   ========================================================= */
+
+.slide-4 {
+  background-color: var(--marun);
+}
+
+/* Timpa motif lama di style.css dengan pola polkadot selang-seling */
+.slide-4 .motif-amplop {
+  --jarak-polka: 64px;     /* jarak antar titik (kecilkan kalau mau lebih rapat) */
+  --ukuran-polka: 6.5px;   /* radius/besar bulatan putih */
+
+  background-color: var(--marun);
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, .92) 0 var(--ukuran-polka), transparent calc(var(--ukuran-polka) + 1px)),
+    radial-gradient(circle, rgba(255, 255, 255, .92) 0 var(--ukuran-polka), transparent calc(var(--ukuran-polka) + 1px));
+  background-size: var(--jarak-polka) var(--jarak-polka);
+  background-position: 0 0, calc(var(--jarak-polka) / 2) calc(var(--jarak-polka) / 2);
+}
+
+/* Hilangkan riak cincin & titik tipis bawaan style.css lama */
+.slide-4 .motif-amplop::before,
+.slide-4 .motif-amplop::after {
+  content: none;
+}
+
+/* Beri sedikit bayangan gelap lembut di belakang tulisan "Pencet amplopnya" biar tetap terbaca jelas */
+.slide-4 .petunjuk {
+  padding: 6px 16px;
+  border-radius: 99px;
+  background: rgba(56, 2, 2, .72);
+  color: var(--krem);
+}

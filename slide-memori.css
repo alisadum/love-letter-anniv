@@ -1,0 +1,91 @@
+/* =========================================================
+   Slide polaroid kenangan (kiri polkadot, kanan polos CSS)
+   ========================================================= */
+.slide-memori {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--marun, #380202);
+}
+
+/* Setengah kiri polkadot putih selang-seling (tanpa file bg-split.png) */
+.slide-memori::before {
+  --jarak-polka: 64px;     /* jarak antar titik (kecilkan kalau mau lebih rapat) */
+  --ukuran-polka: 6.5px;   /* radius/besar bulatan putih */
+
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 50%;              /* geser persen ini kalau batas belahan kurang pas */
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--marun, #380202);
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, .92) 0 var(--ukuran-polka), transparent calc(var(--ukuran-polka) + 1px)),
+    radial-gradient(circle, rgba(255, 255, 255, .92) 0 var(--ukuran-polka), transparent calc(var(--ukuran-polka) + 1px));
+  background-size: var(--jarak-polka) var(--jarak-polka);
+  background-position: 0 0, calc(var(--jarak-polka) / 2) calc(var(--jarak-polka) / 2);
+}
+
+/* Panggung berasio sama dengan PNG polaroid (1414x2000),
+   jadi posisi polaroid selalu pas di atas background */
+.slide-memori .panggung-memori {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100%, calc(100dvh * 0.707));
+  aspect-ratio: 1414 / 2000;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.slide-memori .pol {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transform-origin: 50% 10%;   /* berayun dari titik pin */
+}
+
+/* Animasi jalan saat slide kelihatan (class .tampil dipasang slide-memori.js) */
+.slide-memori.tampil .pol-kiri {
+  animation: memori-tempel .9s cubic-bezier(.2, .9, .3, 1.2) .2s forwards,
+             memori-goyang 5s ease-in-out 1.3s infinite;
+}
+.slide-memori.tampil .pol-kanan {
+  animation: memori-tempel .9s cubic-bezier(.2, .9, .3, 1.2) .8s forwards,
+             memori-goyang 5.5s ease-in-out 1.9s infinite;
+}
+
+/* Biar tombol Continue tetap di atas gambar & jelas terbaca */
+.slide-memori .frame {
+  position: relative;
+  z-index: 2;
+}
+.slide-memori .lanjut {
+  background: rgba(56, 2, 2, .72);
+}
+@media (hover: hover) {
+  .slide-memori .lanjut:hover {
+    background: var(--krem);
+    color: var(--marun);
+  }
+}
+
+@keyframes memori-tempel {
+  from { opacity: 0; transform: translateY(-40px) rotate(-2deg) scale(1.05); }
+  to   { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+}
+@keyframes memori-goyang {
+  0%, 100% { transform: rotate(0deg); }
+  25%      { transform: rotate(-.6deg); }
+  75%      { transform: rotate(.6deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-memori.tampil .pol { animation: none; opacity: 1; }
+}

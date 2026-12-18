@@ -1,0 +1,137 @@
+/* =========================================================
+   Halaman 365 — halaman-365.css
+   ========================================================= */
+
+.halaman-365 {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  min-height: 100svh;
+  background: transparent;
+  padding: clamp(180px, 34svh, 320px) 0 env(safe-area-inset-bottom, 0px);
+}
+
+/* Kanvas = area gambar yang sudah dipotong margin kosongnya,
+   supaya kertas memenuhi lebar layar dan teks bisa lebih besar */
+.kanvas-365 {
+  position: relative;
+  width: min(100%, 560px);
+  margin-inline: auto;
+  aspect-ratio: 1140 / 1960;
+  overflow: hidden;
+  container-type: inline-size;   /* satuan cqw = % lebar kanvas */
+}
+
+/* PNG aslinya 1414x2000, dipotong lewat posisi + ukuran */
+.l365 {
+  position: absolute;
+  width: 124.0351%;
+  max-width: none;
+  height: auto;
+  left: -10.5263%;
+  top: -2.0408%;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Judul */
+.judul-365 {
+  position: absolute;
+  top: 1.4%;
+  right: 3%;
+  margin: 0;
+  font: 500 6cqw/1 "Fraunces", serif;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  color: #f4e6d8;
+}
+
+/* Teks surat di atas kertas, di bawah polaroid */
+.teks-365 {
+  position: absolute;
+  top: 32%;
+  left: 16.5%;
+  right: 14.5%;
+  font-family: "Fraunces", serif;
+  font-size: 2.25cqw;            /* ubah ini kalau mau teks lebih besar/kecil */
+  line-height: 1.45;
+  color: #380202;
+  text-align: left;
+  text-wrap: pretty;
+}
+.teks-365 p { margin: 0 0 1em; }
+
+/* Animasi muncul + efek ketikan live (seperti Happy Anniversary) */
+.l365-polaroid { opacity: 0; transform-origin: 50% 20%; }
+.judul-365 {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .9s ease, transform .9s ease;
+}
+
+.halaman-365.tampil .l365-polaroid {
+  animation: p365-tempel 1s cubic-bezier(.2, .9, .3, 1.15) .3s forwards;
+}
+.halaman-365.tampil .judul-365 { opacity: 1; transform: none; transition-delay: .1s; }
+
+/* Pengunci tinggi agar teks & polaroid tidak loncat */
+.teks-365-isi {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+.teks-365-bayangan {
+  display: block;
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.teks-365-ketik {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  text-align: left;
+  text-wrap: pretty;
+  pointer-events: none;
+}
+
+/* Kursor gelap (#380202) agar kontras di atas kertas krem */
+.kursor-365 {
+  position: relative;
+  display: none;
+  width: 0;
+  height: 0;
+  overflow: visible;
+}
+.kursor-365::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  bottom: -0.14em;
+  width: 1.5px;
+  height: 1.05em;
+  border-radius: 1px;
+  background: #380202;
+}
+.teks-365 p.sedang-mengetik .kursor-365 { display: inline-block; }
+.teks-365 p.sedang-mengetik.kursor-kedip .kursor-365::after {
+  animation: kedip-kursor-365 .72s step-end infinite;
+}
+
+@keyframes p365-tempel {
+  from { opacity: 0; transform: translateY(-4%) rotate(-3deg) scale(1.06); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes kedip-kursor-365 {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .l365-polaroid, .judul-365 {
+    opacity: 1; transform: none; transition: none; animation: none !important;
+  }
+  .teks-365-bayangan { visibility: visible; }
+  .teks-365-ketik { display: none; }
+}

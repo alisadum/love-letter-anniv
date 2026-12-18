@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#380202">
+  <title>Ada surat buat kamu</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Figtree:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="slide-4.css">
+  <link rel="stylesheet" href="slide-memori.css">
+  <link rel="stylesheet" href="surat.css">
+  <link rel="stylesheet" href="halaman-365.css">
+  <link rel="stylesheet" href="halaman-akhir.css">
+</head>
+<body>
+
+  <!-- Penanda posisi slide (5 titik) -->
+  <div class="titik" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+
+  <!-- Lagu: ada DI LUAR .track supaya tidak berhenti saat pindah slide -->
+  <audio id="lagu" src="audio/prettiest-thing.mp3" preload="auto"></audio>
+
+  <main class="track" id="track">
+
+    <!-- ===================================================== -->
+    <!-- Slide 1 : Pembuka                                     -->
+    <!-- ===================================================== -->
+    <section class="slide slide-1" aria-label="Pembuka">
+      <div class="frame">
+        <div class="tengah">
+          <h1 class="judul">
+            <span>Sending you lots of love</span>
+            <span class="miring">and sweet words....</span>
+          </h1>
+        </div>
+        <button class="lanjut" type="button" data-lanjut>Continue</button>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- Slide 2 : Pill judul + bubble + kartu pemutar & vinyl -->
+    <!-- ===================================================== -->
+    <section class="slide slide-2" aria-label="Lagu">
+      <div class="frame">
+
+        <div class="header-lagu">
+          <div class="judul-pill">
+            <h2>A song that reminds me of you</h2>
+            <span class="bubble-luv" aria-hidden="true">
+              i luv u &lt;3
+              <svg class="ekor-bubble" viewBox="0 0 18 15" width="16" height="14">
+                <path d="M8 0 H18 V15 C11.5 15 7.4 13.8 5 11.8 C3.1 13.5 1.3 14.3 0 14.3 C2.8 11.8 4.4 8.2 4.6 4 L8 0 Z" fill="currentColor"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="player" id="player">
+
+          <div class="panggung-lagu">
+            <!-- Vinyl murni CSS -->
+            <div class="piringan" aria-hidden="true">
+              <div class="piringan-disc">
+                <span class="piringan-label"></span>
+              </div>
+            </div>
+
+            <!-- Kartu pemutar putih -->
+            <div class="kartu-lagu">
+              <div class="cover-wrap">
+                <img class="cover" src="img/cover.png" alt="Cover Prettiest Thing I've Ever Seen">
+              </div>
+
+              <div class="info">
+                <p class="nama-lagu">Prettiest Thing I’ve Ever Seen</p>
+                <p class="nama-artis">LANY</p>
+              </div>
+
+              <div class="progres">
+                <span class="waktu" id="waktuNow">0:00</span>
+                <input type="range" id="bar" min="0" max="1000" value="0" step="1" aria-label="Posisi lagu" disabled>
+                <span class="waktu" id="waktuTotal">0:00</span>
+              </div>
+
+              <div class="kontrol">
+                <button type="button" class="ikon" id="ulangi" aria-label="Ulangi lagu" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>
+                </button>
+                <button type="button" class="ikon" id="awal" aria-label="Kembali ke awal">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><rect x="5" y="5" width="2.4" height="14" rx="1"/><path d="M19 6.2v11.6a.8.8 0 0 1-1.25.66L9.4 12.66a.8.8 0 0 1 0-1.32l8.35-5.8A.8.8 0 0 1 19 6.2z"/></svg>
+                </button>
+
+                <div class="putar-wrap">
+                  <button type="button" class="putar" id="putar" aria-label="Putar lagu">
+                    <svg class="i-play" viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M8 5.6v12.8a1 1 0 0 0 1.52.85l10.2-6.4a1 1 0 0 0 0-1.7L9.52 4.75A1 1 0 0 0 8 5.6z"/></svg>
+                    <svg class="i-pause" viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+                  </button>
+                  <p class="pengingat" id="pengingat">
+                    <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3"/><path d="M3.5 7.5L8 3l4.5 4.5"/></svg>
+                    Press play first, okay? ♡
+                  </p>
+                </div>
+
+                <button type="button" class="ikon" id="maju" aria-label="Maju 10 detik">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><rect x="16.6" y="5" width="2.4" height="14" rx="1"/><path d="M5 6.2v11.6a.8.8 0 0 0 1.25.66l8.35-5.8a.8.8 0 0 0 0-1.32L6.25 5.54A.8.8 0 0 0 5 6.2z"/></svg>
+                </button>
+                <button type="button" class="ikon" id="bisu" aria-label="Matikan suara" aria-pressed="false">
+                  <svg class="i-suara" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+                  <svg class="i-bisu" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path d="M16 9l5 6"/><path d="M21 9l-5 6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <p class="catatan-lagu" id="catatanLagu" role="status" hidden>File lagu belum ditemukan. Taruh di <code>audio/prettiest-thing.mp3</code>.</p>
+        </div>
+
+        <button class="lanjut" type="button" data-lanjut>Continue</button>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- Slide Memori : Polaroid kenangan                      -->
+    <!-- ===================================================== -->
+    <section class="slide slide-memori" aria-label="Kenangan">
+      <div class="panggung-memori" aria-hidden="true">
+        <img class="pol pol-kiri"  src="img/polaroid-kiri.png"  alt="">
+        <img class="pol pol-kanan" src="img/polaroid-kanan.png" alt="">
+      </div>
+      <div class="frame">
+        <div class="tengah"></div>
+        <button class="lanjut" type="button" data-lanjut>Continue</button>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- Slide 3 : Sebelum amplop (motif bulat-bulat)          -->
+    <!-- ===================================================== -->
+    <section class="slide slide-3" aria-label="Sebelum amplop">
+      <div class="motif motif-bulat" aria-hidden="true"></div>
+      <div class="frame">
+        <div class="tengah">
+          <h2 class="judul judul-sedang">
+            <span>There’s a little letter</span>
+            <span class="miring">waiting for you.</span>
+          </h2>
+        </div>
+        <button class="lanjut" type="button" data-lanjut>Continue</button>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- Slide 4 : Amplop                                      -->
+    <!-- ===================================================== -->
+    <section class="slide slide-4" aria-label="Amplop">
+      <div class="motif motif-amplop" aria-hidden="true"></div>
+      <div class="frame">
+        <div class="tengah">
+          <button id="amplop" class="amplop" aria-label="Buka amplop">
+            <span class="isi" aria-hidden="true"></span>
+            <img class="depan" src="img/amplop.png" alt="">
+          </button>
+
+          <p class="petunjuk">Pencet amplopnya</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================== -->
+  <!-- Halaman Surat (setelah amplop, digulir ke bawah)      -->
+  <!-- ===================================================== -->
+  <section class="surat" tabindex="-1" aria-live="polite" aria-label="Isi surat">
+    <article class="kertas">
+
+      <!-- Layer 2 hati sidik jari (bagian atas) -->
+      <img class="layer-sidik" src="img/sidik.png" alt="" aria-hidden="true">
+
+      <h1 class="surat-judul reveal">Happy Anniversary</h1>
+
+      <p class="teks reveal">
+        There’s something about you that I can never quite put into words. Maybe it’s the way you carry yourself, the little things you do without realizing it, or simply the way you make even the most ordinary moments feel a little more special. There’s so much about you that I adore, and somehow, the more I get to know you, the more reasons I find to fall in love with you all over again.
+      </p>
+
+      <div class="blok-teks">
+        <p class="teks reveal">
+          I love hearing about your day, listening to your stories, and getting to know all the little details that make you who you are. Even the things you consider ordinary are always worth listening to. I love you in ways that go beyond what you might notice, and I hope you never have to question just how precious you are to me.
+        </p>
+        <img class="layer-kucing" src="img/polaroid-kucing.png" alt="Dua kucing berpelukan">
+      </div>
+
+      <p class="teks reveal">
+        You’re not someone I want to know only on your happiest days. I want to understand you on the difficult ones, too. I want to know the things that make you smile, the things that keep you up at night, the dreams you haven’t told anyone about, and all the little pieces of yourself that you don’t always show to the world.
+      </p>
+
+      <div class="blok-teks">
+        <p class="teks reveal">
+          If there’s one thing I wish you could see, it’s how beautiful you are through my eyes. Not because you’re perfect, but simply because you’re yourself. And if I could go back and do it all over again, I’d still want it to be you.
+        </p>
+        <img class="layer-lily" src="img/polaroid-lily.png" alt="Bunga lily">
+      </div>
+
+      <!-- Layer kalender September + hati tanggal 19 + buket -->
+      <img class="layer-kalender" src="img/kalender.png" alt="Kalender September tanggal 19 dengan buket mawar">
+    </article>
+
+    <!-- Halaman 365 (lanjutan surat) -->
+    <section class="halaman-365" aria-label="365 with you">
+      <div class="kanvas-365">
+        <img class="l365 l365-kertas"   src="img/kertas-365.png"   alt="" aria-hidden="true">
+        <img class="l365 l365-polaroid" src="img/polaroid-365.png" alt="" aria-hidden="true">
+
+        <h2 class="judul-365">365 with you!</h2>
+
+        <div class="teks-365">
+          <p>For us, I hope we continue to find our way back to each other, even on days when life gets a little too busy or things don’t go as planned. I hope we never get tired of learning about one another, of listening, understanding, and choosing to stay. May we always find the patience to work through our differences and the willingness to grow together rather than apart.</p>
+
+          <p>I hope we get to experience more firsts, make more memories, and celebrate many more milestones together. I hope we become each other’s safe place, someone we can always come home to after a long day. And when things get difficult, I hope we remember that we’re on the same side, that it’s never you against me, but the two of us figuring things out together.</p>
+
+          <p>Most of all, I hope we never lose the little things that brought us together in the first place. May we never stop making each other feel loved, appreciated, and wanted. I hope the love we have today continues to grow into something even more beautiful with time. Here’s to growing together, loving each other a little better every day, and making this one year only the beginning of many more to come ♡.</p>
+        </div>
+      </div>
+    </section>
+    <!-- Halaman penutup -->
+<!-- Halaman penutup -->
+    <section class="halaman-akhir" aria-label="Penutup">
+      <div class="kanvas-akhir">
+
+        <div class="chat-akhir" aria-hidden="true">
+          <span class="bubble-akhir">
+            <span class="ketik"><i></i><i></i><i></i></span>
+            <span class="isi-chat">i luv u &lt;3</span>
+            <svg class="ekor-akhir" viewBox="0 0 18 15" aria-hidden="true">
+              <path d="M8 0 H18 V15 C11.5 15 7.4 13.8 5 11.8 C3.1 13.5 1.3 14.3 0 14.3 C2.8 11.8 4.4 8.2 4.6 4 L8 0 Z" fill="currentColor"/>
+            </svg>
+          </span>
+        </div>
+
+        <figure class="foto-akhir">
+          <img src="img/sunset.jpg" alt="Matahari terbenam di pantai">
+          <span class="sinar" aria-hidden="true"></span>
+        </figure>
+
+        <p class="kalimat-akhir">
+          <span class="baris-1">Long distance but never out of</span>
+          <span class="baris-2">love</span>
+        </p>
+
+        <div class="hati-akhir" aria-hidden="true">
+          <span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="petunjuk-gulir" aria-hidden="true">
+      <span>scroll down</span>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+  </section>
+
+  <div id="hujan-love" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+  <script src="surat.js"></script>
+  <script src="slide-memori.js"></script>
+  <script src="halaman-365.js"></script>
+  <script src="halaman-akhir.js"></script>
+</body>
+</html>
