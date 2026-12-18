@@ -1,5 +1,5 @@
 /* =========================================================
-   LOVE LETTER — style.css (versi gulir vertikal)
+   LOVE LETTER — style.css (versi gulir vertikal murni)
    Struktur: Dasar → Slide 1 → Slide 2 → Slide 3 → Slide 4
    ========================================================= */
 
@@ -30,28 +30,21 @@
   --lebar-isi: 460px;   /* lebar konten di laptop, supaya tetap proporsional */
 }
 
-/* ---------- Dasar (fix: pakai * bukan -) ---------- */
+/* ---------- Dasar ---------- */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+/* Biarkan scroll sepenuhnya ditangani viewport bawaan HP (tanpa overflow / scroll-snap) */
 html {
-  height: auto;
-  min-height: 100%;
-  overflow-x: hidden;
-  overflow-y: auto;
-  scroll-snap-type: y proximity;
   background: var(--marun);
 }
 
 body {
   min-height: 100vh;
   min-height: 100svh;
-  overflow-x: hidden;
-  overflow-y: visible;
-  overscroll-behavior-y: none;
   background: var(--marun);
   color: var(--krem);
   font-family: var(--sans);
@@ -59,10 +52,10 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Kunci scroll halaman belakang saat surat (.surat) sudah terbuka */
+/* Kunci scroll belakang HANYA saat surat (.surat) sudah terbuka */
 html.terbuka,
 body.terbuka {
-  overflow: hidden !important;
+  overflow: hidden;
 }
 
 button { font: inherit; color: inherit; touch-action: manipulation; }
@@ -96,8 +89,6 @@ body.terbuka .titik { opacity: 0; }
   display: flex;
   flex-direction: column;
   width: 100%;
-  height: auto;
-  touch-action: pan-y;
 }
 
 .slide {
@@ -108,15 +99,25 @@ body.terbuka .titik { opacity: 0; }
   min-height: 100vh;
   min-height: 100svh;
   overflow: hidden;
-  scroll-snap-align: start;
 }
 
-/* Panah chevron halus di bawah tombol Continue (Slide 1–3) */
+.frame {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: min(100%, var(--lebar-isi));
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: calc(env(safe-area-inset-top, 0px) + 8svh) 28px calc(env(safe-area-inset-bottom, 0px) + 8svh);
+}
+
+/* Panah chevron halus di bagian bawah Slide 1–3 */
 .slide:not(.slide-4) .frame::after {
   content: "";
   position: absolute;
   left: 50%;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 2.4svh);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 2.8svh);
   width: 9px;
   height: 9px;
   border-right: 1.5px solid rgba(244, 230, 216, .42);
@@ -147,26 +148,6 @@ body.terbuka .titik { opacity: 0; }
 }
 .judul span { display: block; }
 .judul .miring { font-style: italic; color: var(--mawar); }
-
-/* Tombol lanjut */
-.lanjut {
-  align-self: center;
-  min-width: 172px;
-  padding: 13px 34px;
-  border: 1px solid var(--garis-tegas);
-  border-radius: 99px;
-  background: rgba(56, 2, 2, .35);
-  color: var(--krem);
-  font-weight: 500;
-  font-size: .95rem;
-  letter-spacing: .04em;
-  cursor: pointer;
-  transition: background .35s, color .35s, border-color .35s, transform .2s;
-}
-.lanjut:active { transform: scale(.97); }
-@media (hover: hover) {
-  .lanjut:hover { background: var(--krem); color: var(--marun); border-color: var(--krem); }
-}
 
 /* Motif (lapisan latar dekoratif) */
 .motif { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
