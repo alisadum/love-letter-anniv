@@ -19,8 +19,8 @@
 </head>
 <body>
 
-  <!-- Penanda posisi slide (5 titik) -->
-  <div class="titik" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <!-- Penanda posisi slide (4 titik) -->
+  <div class="titik" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
   <!-- Lagu: ada DI LUAR .track supaya tidak berhenti saat pindah slide -->
   <audio id="lagu" src="audio/prettiest-thing.mp3" preload="auto"></audio>
@@ -125,20 +125,6 @@
     </section>
 
     <!-- ===================================================== -->
-    <!-- Slide Memori : Polaroid kenangan                      -->
-    <!-- ===================================================== -->
-    <section class="slide slide-memori" aria-label="Kenangan">
-      <div class="panggung-memori" aria-hidden="true">
-        <img class="pol pol-kiri"  src="img/polaroid-kiri.png"  alt="">
-        <img class="pol pol-kanan" src="img/polaroid-kanan.png" alt="">
-      </div>
-      <div class="frame">
-        <div class="tengah"></div>
-        <button class="lanjut" type="button" data-lanjut>Continue</button>
-      </div>
-    </section>
-
-    <!-- ===================================================== -->
     <!-- Slide 3 : Sebelum amplop (motif bulat-bulat)          -->
     <!-- ===================================================== -->
     <section class="slide slide-3" aria-label="Sebelum amplop">
@@ -210,6 +196,14 @@
       <img class="layer-kalender" src="img/kalender.png" alt="Kalender September tanggal 19 dengan buket mawar">
     </article>
 
+    <!-- Halaman Memori : Polaroid kenangan (setelah Happy Anniversary) -->
+    <section class="slide-memori" aria-label="Kenangan">
+      <div class="panggung-memori" aria-hidden="true">
+        <img class="pol pol-kiri"  src="img/polaroid-kiri.png"  alt="">
+        <img class="pol pol-kanan" src="img/polaroid-kanan.png" alt="">
+      </div>
+    </section>
+
     <!-- Halaman 365 (lanjutan surat) -->
     <section class="halaman-365" aria-label="365 with you">
       <div class="kanvas-365">
@@ -227,8 +221,8 @@
         </div>
       </div>
     </section>
+
     <!-- Halaman penutup -->
-<!-- Halaman penutup -->
     <section class="halaman-akhir" aria-label="Penutup">
       <div class="kanvas-akhir">
 
@@ -236,9 +230,6 @@
           <span class="bubble-akhir">
             <span class="ketik"><i></i><i></i><i></i></span>
             <span class="isi-chat">i luv u &lt;3</span>
-            <svg class="ekor-akhir" viewBox="0 0 18 15" aria-hidden="true">
-              <path d="M8 0 H18 V15 C11.5 15 7.4 13.8 5 11.8 C3.1 13.5 1.3 14.3 0 14.3 C2.8 11.8 4.4 8.2 4.6 4 L8 0 Z" fill="currentColor"/>
-            </svg>
           </span>
         </div>
 

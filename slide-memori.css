@@ -1,8 +1,17 @@
 /* =========================================================
-   Slide polaroid kenangan (kiri polkadot, kanan polos CSS)
+   Halaman polaroid kenangan (setelah Happy Anniversary)
+   Kiri polkadot, kanan marun polos murni CSS
    ========================================================= */
 .slide-memori {
   position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-top: clamp(48px, 8svh, 96px);
   overflow: hidden;
   background-color: var(--marun, #380202);
 }
@@ -29,12 +38,13 @@
 }
 
 /* Panggung berasio sama dengan PNG polaroid (1414x2000),
-   jadi posisi polaroid selalu pas di atas background */
+   jadi posisi polaroid selalu pas di tengah layar */
 .slide-memori .panggung-memori {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(100%, calc(100dvh * 0.707));
+  width: min(100%, calc(100vh * 0.707));
+  width: min(100%, calc(100svh * 0.707));
   aspect-ratio: 1414 / 2000;
   transform: translate(-50%, -50%);
   pointer-events: none;
@@ -51,7 +61,7 @@
   transform-origin: 50% 10%;   /* berayun dari titik pin */
 }
 
-/* Animasi jalan saat slide kelihatan (class .tampil dipasang slide-memori.js) */
+/* Animasi jalan saat kelihatan di layar (class .tampil dipasang slide-memori.js) */
 .slide-memori.tampil .pol-kiri {
   animation: memori-tempel .9s cubic-bezier(.2, .9, .3, 1.2) .2s forwards,
              memori-goyang 5s ease-in-out 1.3s infinite;
@@ -59,21 +69,6 @@
 .slide-memori.tampil .pol-kanan {
   animation: memori-tempel .9s cubic-bezier(.2, .9, .3, 1.2) .8s forwards,
              memori-goyang 5.5s ease-in-out 1.9s infinite;
-}
-
-/* Biar tombol Continue tetap di atas gambar & jelas terbaca */
-.slide-memori .frame {
-  position: relative;
-  z-index: 2;
-}
-.slide-memori .lanjut {
-  background: rgba(56, 2, 2, .72);
-}
-@media (hover: hover) {
-  .slide-memori .lanjut:hover {
-    background: var(--krem);
-    color: var(--marun);
-  }
 }
 
 @keyframes memori-tempel {
@@ -87,5 +82,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .slide-memori.tampil .pol { animation: none; opacity: 1; }
+  .slide-memori .pol { animation: none; opacity: 1; }
 }
