@@ -720,3 +720,7 @@ body.terbuka .titik { opacity: 0; }
   .pengingat { top: calc(100% + 22px); font-size: .82rem; }
   .petunjuk { margin-top: 32px; }
 }
+
+.track { touch-action: pan-y; }
+button, [data-lanjut] { touch-action: manipulation; }
+.slide-2 { overflow: hidden; }

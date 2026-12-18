@@ -31,44 +31,88 @@ function ke(i) {
   titik.forEach((t, n) => t.classList.toggle('aktif', n === index));
 }
 
-document.querySelectorAll('[data-lanjut]').forEach(b =>
-  b.addEventListener('click', () => ke(index + 1))
-);
+// Pakai slideAsal supaya klik dobel / telat di HP nggak pernah loncat 2 slide
+document.querySelectorAll('[data-lanjut]').forEach(b => {
+  const slideAsal = slides.indexOf(b.closest('.slide'));
+  b.addEventListener('click', () => {
+    if (terkunci || slideAsal !== index) return;
+    ke(slideAsal + 1);
+  });
+});
 
 // --- swipe / drag ---
-let mulaiX = 0, dx = 0, menggeser = false, habisGeser = false, idPointer = null;
+let mulaiX = 0, mulaiY = 0, dx = 0;
+let arah = null;        // 'x' = geser slide, 'y' = gerakan vertikal (diabaikan)
+let menggeser = false, habisGeser = false, idPointer = null;
+let waktuGeserSelesai = 0;
 
 track.addEventListener('pointerdown', e => {
-  if (terkunci) return;
-  if (e.target.closest('input[type="range"]')) return;      // bar lagu punya gesernya sendiri
+  if (terkunci || e.isPrimary === false) return;
+  // Jangan anggap sentuhan di tombol, link, input, atau area bar lagu sebagai swipe
+  if (e.target.closest('button, a, input, .progres, [data-lanjut]')) return;
   if (e.pointerType === 'mouse' && e.button !== 0) return;
-  mulaiX = e.clientX; dx = 0;
-  menggeser = true; habisGeser = false; idPointer = e.pointerId;
+  mulaiX = e.clientX;
+  mulaiY = e.clientY;
+  dx = 0;
+  arah = null;
+  menggeser = true;
+  habisGeser = false;
+  idPointer = e.pointerId;
 });
 
 window.addEventListener('pointermove', e => {
   if (!menggeser || e.pointerId !== idPointer) return;
   dx = e.clientX - mulaiX;
-  if (Math.abs(dx) > 8) habisGeser = true;
+  const dy = e.clientY - mulaiY;
+
+  // Kunci arah geser supaya sentuhan miring/vertikal di HP nggak ikut mindahin slide
+  if (!arah) {
+    if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+    if (Math.abs(dy) > Math.abs(dx)) {
+      menggeser = false;
+      idPointer = null;
+      return;
+    }
+    arah = 'x';
+  }
+
+  habisGeser = true;
   const diTepi = (index === 0 && dx > 0) || (index === terakhir && dx < 0);
   pasang(diTepi ? dx * 0.25 : dx, false);                   // ada "tahanan" di ujung
 });
 
 function selesaiGeser(e) {
   if (!menggeser || e.pointerId !== idPointer) return;
+  const geserAkhir = dx;
   menggeser = false;
+  idPointer = null;
+  arah = null;
+  dx = 0;
+
+  // Kalau sentuhan dibatalkan sistem HP, balik ke slide sekarang (jangan loncat)
+  if (e.type === 'pointercancel') {
+    ke(index);
+    return;
+  }
+
   const batas = Math.min(90, innerWidth * 0.18);
-  if (dx < -batas) ke(index + 1);
-  else if (dx > batas) ke(index - 1);
+  if (habisGeser) waktuGeserSelesai = Date.now();
+
+  if (geserAkhir < -batas) ke(index + 1);
+  else if (geserAkhir > batas) ke(index - 1);
   else ke(index);
-  setTimeout(() => { habisGeser = false; }, 60);
+
+  setTimeout(() => { habisGeser = false; }, 350);
 }
 window.addEventListener('pointerup', selesaiGeser);
 window.addEventListener('pointercancel', selesaiGeser);
 
-// geseran jangan dihitung sebagai klik (mis. tidak sengaja membuka amplop)
+// Geseran jangan dihitung sebagai klik (diperpanjang ke 350ms khusus browser HP)
 track.addEventListener('click', e => {
-  if (habisGeser) { e.stopPropagation(); e.preventDefault(); }
+  if (habisGeser || Date.now() - waktuGeserSelesai < 350) {
+    e.stopPropagation();
+    e.preventDefault();
+  }
 }, true);
 
 window.addEventListener('keydown', e => {
