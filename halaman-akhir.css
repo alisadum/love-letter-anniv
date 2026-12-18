@@ -18,64 +18,13 @@
   container-type: inline-size;   /* cqw = % lebar kanvas */
 }
 
-/* ---------- Bubble chat murni CSS + ekor SVG ---------- */
-.chat-akhir {
-  margin-bottom: 3.4cqw;
-}
-
-.bubble-akhir {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  padding: 1.8cqw 3.8cqw;
-  background: #ece9ea;
-  color: #1b1b1b;
-  font: 500 3.4cqw/1.2 "Figtree", system-ui, sans-serif;
-  border-radius: 999px;
-  transform-origin: 0 100%;
-  opacity: 0;
-  transform: scale(.4);
-}
-
-.ketik,
-.isi-chat {
-  grid-area: 1 / 1;
-  position: relative;
-  z-index: 1;
-}
-
-.ekor-akhir {
-  position: absolute;
-  left: -1.1cqw;
-  bottom: 0;
-  width: 3.2cqw;
-  height: 2.7cqw;
-  color: #ece9ea;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.ketik {
-  display: inline-flex;
-  gap: 1cqw;
-  opacity: 0;
-}
-.ketik i {
-  width: 1.5cqw;
-  height: 1.5cqw;
-  border-radius: 50%;
-  background: #8a8486;
-}
-.isi-chat {
-  opacity: 0;
-  white-space: nowrap;
-}
-
 /* ---------- Foto sunset ---------- */
 .foto-akhir {
   position: relative;
   margin: 0;
-  aspect-ratio: 4 / 3;
+  width: 100%;
+  height: 0;
+  padding-bottom: 75%;            /* rasio 4:3, jalan di semua HP (tanpa aspect-ratio) */
   border-radius: .8cqw;
   overflow: hidden;
   background: linear-gradient(#8fa0ad 0%, #e9a864 48%, #3a2a2e 52%, #1d1416 100%);
@@ -83,6 +32,8 @@
   opacity: 0;
 }
 .foto-akhir img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -152,13 +103,6 @@
 .hati-akhir span:nth-child(5) { left: 74%; font-size: 4.2cqw; }
 
 /* ================= ANIMASI (jalan saat .tampil) ================= */
-.halaman-akhir.tampil .bubble-akhir { animation: akhir-pop .5s cubic-bezier(.2, 1.4, .4, 1) .2s forwards; }
-.halaman-akhir.tampil .ketik        { animation: akhir-ketik 1.4s ease .5s both; }
-.halaman-akhir.tampil .ketik i      { animation: akhir-titik .9s ease-in-out .5s 2; }
-.halaman-akhir.tampil .ketik i:nth-child(2) { animation-delay: .65s; }
-.halaman-akhir.tampil .ketik i:nth-child(3) { animation-delay: .8s; }
-.halaman-akhir.tampil .isi-chat     { animation: akhir-muncul .4s ease 1.95s forwards; }
-
 .halaman-akhir.tampil .foto-akhir   { animation: akhir-kembang 4.2s ease 1.2s forwards; }
 .halaman-akhir.tampil .sinar        { animation: akhir-sinar 4s ease-in-out 6s infinite; }
 
@@ -171,14 +115,10 @@
 .halaman-akhir.tampil .hati-akhir span:nth-child(4) { animation-delay: 10.3s; }
 .halaman-akhir.tampil .hati-akhir span:nth-child(5) { animation-delay: 11.1s; }
 
-@keyframes akhir-pop    { to { opacity: 1; transform: scale(1); } }
-@keyframes akhir-ketik  { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes akhir-titik  { 0%, 100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(-.8cqw); opacity: 1; } }
-@keyframes akhir-muncul { to { opacity: 1; } }
 
 @keyframes akhir-kembang {
   0%   { opacity: 0; transform: translateY(14px) rotate(-1.2deg) scale(.97);
-         filter: grayscale(1) sepia(.5) brightness(.35) blur(10px); }
+         filter: grayscale(1) sepia(.5) brightness(.35); }
   25%  { opacity: 1; }
   100% { opacity: 1; transform: none; filter: none; }
 }
@@ -195,12 +135,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .halaman-akhir .bubble-akhir,
   .halaman-akhir .foto-akhir,
   .halaman-akhir .baris-1 { opacity: 1; transform: none; animation: none !important; }
-  .halaman-akhir .isi-chat { opacity: 1; animation: none !important; }
-  .halaman-akhir .baris-2 { clip-path: none; animation: none !important; }
-  .halaman-akhir .ketik,
+.halaman-akhir .baris-2 { clip-path: none; animation: none !important; }
   .halaman-akhir .sinar,
   .halaman-akhir .hati-akhir { display: none; }
 }
